@@ -1,0 +1,17 @@
+hearts:
+  start-min: 10          # new players roll between start-min and start-max (inclusive)
+  start-max: 15
+  max: 25                # hard heart cap
+  floor: 12              # permanent minimum once unlocked
+  floor-unlock-at: 15    # reaching this many hearts unlocks the floor forever
+  absolute-min: 1        # minimum before the floor is unlocked
+  per-kill: 2            # hearts stolen per PvP kill
+  soul-heart-gain: 2     # hearts granted by a Soul Heart
+lives:
+  start: 3
+  golden-heart-gain: 3   # extra (protected) lives granted by a Golden Heart
+  revive-lives: 3        # lives restored when a ghost is revived
+day1:
+  duration-hours: 24     # start time itself is persisted in data.yml
+ghost:
+  particle-interval-ticks: 10
