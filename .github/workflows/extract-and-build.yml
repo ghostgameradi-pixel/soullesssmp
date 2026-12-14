@@ -1,25 +1,14 @@
-name: Extract and build
+name: Build SoullessSMP
 
 on:
   push:
-    paths:
-      - 'SoullessSMP.zip'
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Extract SoullessSMP.zip into the repo
-        run: |
-          unzip -q -o SoullessSMP.zip -d /tmp/extract
-          rsync -a --exclude='.github' /tmp/extract/SoullessSMP/ ./
-          printf 'build/\n.gradle/\n' > .gitignore
 
       - uses: actions/setup-java@v4
         with:
@@ -30,20 +19,10 @@ jobs:
         with:
           gradle-version: '8.14'
 
-      - name: Build jar
-        run: gradle build --no-daemon
+      - name: Build
+        run: gradle build
 
       - uses: actions/upload-artifact@v4
         with:
           name: SoullessSMP-jar
           path: build/libs/*.jar
-
-      - name: Commit extracted files to the repo
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Extract SoullessSMP sources"
-            git push
-          fi
