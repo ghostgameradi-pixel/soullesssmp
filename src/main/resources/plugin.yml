@@ -1,0 +1,24 @@
+name: SoullessSMP
+version: '${version}'
+main: dev.soulless.smp.SoullessPlugin
+api-version: '1.21.11'
+description: Lifesteal hearts, lives, ghosts, soul revival and the Anchor Altar.
+authors: [Soulless]
+commands:
+  soulless:
+    description: SoullessSMP admin command
+    usage: /<command> <stats|revive|give|setlives|sethearts|endday1|activate|altar|reload>
+    permission: soulless.admin
+    aliases: [sl]
+  ghosttp:
+    description: Ghosts only - teleport to a player within range
+    usage: /<command> [player]
+    permission: soulless.ghost
+    aliases: [gtp]
+permissions:
+  soulless.admin:
+    description: Allows use of the /soulless admin command
+    default: op
+  soulless.ghost:
+    description: Allows ghosts to use /ghosttp
+    default: true

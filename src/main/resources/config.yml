@@ -1,0 +1,89 @@
+# ---------------------------------------------------------------
+# SoullessSMP configuration. Run /soulless reload after editing.
+# (ghost.particle-interval-ticks needs a server restart.)
+# ---------------------------------------------------------------
+
+hearts:
+  start-min: 10          # new players roll between start-min and start-max (inclusive)
+  start-max: 15
+  max: 25                # hard heart cap
+  floor: 12              # players cannot LOSE hearts below this. Anyone at or under it loses nothing.
+  per-kill: 2            # hearts a killer gains (and a victim loses, down to the floor)
+  heart-item-gain: 2     # hearts granted by one Heart item
+
+lives:
+  base: 3                # starting lives
+  max-regular: 4         # cap on normal lives (the "max lives" used by the overflow check)
+  steal-on-kill: true    # killer gains the victim's lost (normal) life, up to max-regular
+
+golden-hearts:
+  max-per-player: 2      # max golden lives a player can hold (unstealable)
+  gain-per-use: 1
+
+time:
+  pvp-grace-minutes: 10        # no player-vs-player damage at the start of the SMP
+  day1-hours: 24               # nobody can become a ghost during this window
+  activation-hours: 72         # lives, ghosting and drops only apply after this (3 IRL days)
+  hearts-active-before-activation: true   # true = kills already move hearts before activation
+
+overflow:
+  require-both-maxed: true     # true = drops only when killer is at max hearts AND max lives
+                               # false = hearts and lives are dropped separately
+
+anti-farm:
+  pair-cooldown-minutes: 30    # same killer->victim pair only counts once per window
+  block-same-ip: true          # kills between players on the same IP count for nothing
+                               # (set false to test with two accounts on one PC)
+  max-rewarded-kills-per-hour: 8   # 0 = unlimited
+
+ghost:
+  teleport-range: 50           # /ghosttp works on players within this many blocks
+  teleport-cooldown-seconds: 10
+  particle-interval-ticks: 10
+  hear-living-chat: false      # false = ghosts and the living cannot read each other
+  blocked-commands: [msg, tell, w, whisper, m, t, r, reply, me, say, teammsg, tm]
+
+revival:
+  required-gold-blocks: 10     # minimum offering (plus the soul and a Totem of Undying)
+  max-offering-blocks: 30      # most gold blocks one ritual will take
+  base-hearts: 12              # hearts the revived player gets for the minimum offering
+  blocks-per-extra-heart: 3    # every N extra gold blocks adds 1 heart
+  max-hearts: 20
+  lives: 3
+
+second-chance:
+  max-durability: 4            # uses before it breaks (Unbreaking III makes wear rare)
+  pvp-only: true               # only triggers on a lethal hit from another player
+
+anchor-altar:
+  enabled: true
+  chance-per-new-chunk: 0.0008 # chance a newly generated overworld chunk gets an altar
+  second-chance-chance: 0.10   # chance an altar gives 2nd Chance (each altar works once)
+
+# ---------------------------------------------------------------
+# Recipes. Each shape row has 3 cells separated by spaces or commas.
+# A cell is a code defined under "ingredients". Use AIR for an empty cell.
+# An ingredient is any Bukkit material name, or HEART_ITEM for the
+# custom Heart item (only that exact item is accepted).
+# ---------------------------------------------------------------
+recipes:
+  heart:
+    enabled: true
+    ingredients:
+      DA: DIAMOND
+      DB: DIAMOND_BLOCK
+      EE: EMERALD_BLOCK
+      NT: NETHER_STAR
+    shape:
+      - "DA DB DA"
+      - "EE NT EE"
+      - "DA DB DA"
+  golden-heart:
+    enabled: true
+    ingredients:
+      GB: GOLD_BLOCK
+      HT: HEART_ITEM
+    shape:
+      - "GB GB GB"
+      - "GB HT GB"
+      - "GB GB GB"
