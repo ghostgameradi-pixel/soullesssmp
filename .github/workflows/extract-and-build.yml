@@ -1,14 +1,32 @@
-name: Build SoullessSMP
+name: Build and extract
 
 on:
   push:
+    paths:
+      - '**.zip'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Extract the zip into the repo
+        run: |
+          ZIP=$(find . -maxdepth 3 -iname '*.zip' -not -path './.git/*' | head -n 1)
+          if [ -z "$ZIP" ]; then echo "No zip found in the repo"; ls -la; exit 1; fi
+          echo "Using $ZIP"
+          rm -rf /tmp/extract && mkdir -p /tmp/extract
+          unzip -q -o "$ZIP" -d /tmp/extract
+          SRC=$(dirname "$(find /tmp/extract -name settings.gradle.kts | head -n 1)")
+          # Remove old sources first so stale files from earlier versions can't break the build.
+          rm -rf src
+          rsync -a --exclude='.github' "$SRC"/ ./
+          printf 'build/\n.gradle/\n' > .gitignore
 
       - uses: actions/setup-java@v4
         with:
@@ -26,3 +44,13 @@ jobs:
         with:
           name: SoullessSMP-jar
           path: build/libs/*.jar
+
+      - name: Commit the extracted files to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract SoullessSMP sources"
+            git push
+          fi
